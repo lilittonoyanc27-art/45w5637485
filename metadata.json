@@ -1,0 +1,6 @@
+{
+  "name": "¡Duelo de Campeones! — Razmik vs Gayane",
+  "description": "Concurso interactivo de español con 30 juegos, temporizadores independientes, traducción al armenio y panel para el profesor.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

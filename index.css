@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Noto Sans Armenian', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Noto Sans Armenian', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-size: 17.5px;
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 18.5px;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: linear-gradient(180deg, #E8F3FF 0%, #F2F8FF 52%, #E6F1FC 100%);
+    min-height: 100vh;
+    color: #0F2544;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-timer {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes shakeBox {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-5deg) scale(1.03); }
+  40% { transform: rotate(5deg) scale(1.03); }
+  60% { transform: rotate(-4deg) scale(1.02); }
+  80% { transform: rotate(3deg) scale(1.01); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.86); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  70% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.animate-shake-box {
+  animation: shakeBox 0.55s ease-in-out;
+}
+
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 1.2s ease-out infinite;
+}
+
+.animate-confetti {
+  animation: confettiFall 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-shake-box,
+  .animate-pulse-ring {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #E8F2FC;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #B9D3EE;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8CB6E0;
+}
